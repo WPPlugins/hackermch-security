@@ -1,0 +1,157 @@
+/*
+ * HackerMCH Security : styles de l'admin, chargés uniquement sur les pages du plugin.
+ * Couleurs de gravité = palette de statut (critical / serious / warning / good),
+ * toujours accompagnées d'un libellé texte : la couleur ne porte jamais seule le sens.
+ */
+
+/* ---- Badges de gravité ---------------------------------------------------- */
+.hmch-sev {
+	display: inline-block;
+	min-width: 4.8em;
+	padding: 2px 8px;
+	border-radius: 4px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-align: center;
+	text-transform: uppercase;
+	letter-spacing: .03em;
+}
+.hmch-sev--critical { background: #dc3c3d; color: #fff; }
+.hmch-sev--high     { background: #f18a59; color: #0b0b0b; }
+.hmch-sev--medium   { background: #fbb315; color: #0b0b0b; }
+.hmch-sev--low      { background: #dcdcde; color: #1d2327; }
+.hmch-sev--info     { background: #f0f0f1; color: #50575e; }
+
+/* ---- Badge PRO (onglets, menu) -------------------------------------------- */
+.hmch-pro {
+	display: inline-block;
+	margin-left: 4px;
+	padding: 1px 5px;
+	border-radius: 3px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 9px;
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: .04em;
+	vertical-align: middle;
+}
+
+/* ---- Onglets --------------------------------------------------------------- */
+.hmch-tabs { margin-bottom: 1em; }
+
+/* ---- Tableau de bord : score + tuiles -------------------------------------- */
+.hmch-cards {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 1em 0 1.5em;
+}
+.hmch-card {
+	background: #fff;
+	border: 1px solid rgba(11, 11, 11, .10);
+	border-radius: 8px;
+	padding: 16px 20px;
+	min-width: 150px;
+	box-sizing: border-box;
+}
+.hmch-card h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #50575e; }
+
+.hmch-score { min-width: 260px; }
+.hmch-score__value { font-size: 52px; font-weight: 600; line-height: 1; color: #1d2327; }
+.hmch-score__value small { font-size: 18px; font-weight: 400; color: #50575e; }
+.hmch-score__label { margin-top: 6px; font-weight: 600; }
+.hmch-score__label .dashicons { vertical-align: text-bottom; }
+
+/* Jauge : piste neutre + remplissage couleur de statut, extrémité arrondie. */
+.hmch-meter {
+	position: relative;
+	height: 8px;
+	margin-top: 12px;
+	border-radius: 4px;
+	background: #e7e7e7;
+	overflow: hidden;
+}
+.hmch-meter > span { display: block; height: 100%; border-radius: 4px; }
+.hmch-status--good     { background: #0aac23; }
+.hmch-status--warning  { background: #fbb315; }
+.hmch-status--serious  { background: #f18a59; }
+.hmch-status--critical { background: #dc3c3d; }
+
+.hmch-kpi__value { font-size: 32px; font-weight: 600; line-height: 1.1; color: #1d2327; }
+
+/* ---- Barres horizontales (alertes par source) ----------------------------- */
+.hmch-bars { margin: 0; padding: 0; list-style: none; max-width: 560px; }
+.hmch-bars li {
+	display: grid;
+	grid-template-columns: 11em 1fr 3em;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 8px;
+}
+.hmch-bars__track { height: 14px; background: transparent; border-left: 1px solid #c2c2c2; }
+.hmch-bars__fill {
+	display: block;
+	height: 100%;
+	min-width: 2px;
+	border-radius: 0 4px 4px 0;
+	background: #2271b1;
+}
+.hmch-bars__value { font-variant-numeric: tabular-nums; color: #1d2327; }
+.hmch-bars li:hover .hmch-bars__fill { background: #135e96; }
+
+/* ---- Barre de progression pendant le scan ---------------------------------- */
+.hmch-progress { display: none; max-width: 420px; margin: .5em 0 1em; }
+.hmch-progress.is-active { display: block; }
+.hmch-progress__track {
+	position: relative;
+	height: 6px;
+	border-radius: 3px;
+	background: #e7e7e7;
+	overflow: hidden;
+}
+.hmch-progress__track::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -40%;
+	width: 40%;
+	height: 100%;
+	border-radius: 3px;
+	background: #2271b1;
+	animation: hmch-indeterminate 1.4s ease-in-out infinite;
+}
+@keyframes hmch-indeterminate {
+	0%   { left: -40%; }
+	100% { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.hmch-progress__track::after { animation: none; left: 0; width: 100%; opacity: .5; }
+}
+
+
+/* Carte d'offre Pro : en-tête dégradé, arguments cochés, gros prix, bouton d'action. */
+.hmch-upsell { max-width: 34em; margin-top: 16px; background: #fff; border: 1px solid #c3c4c7; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+.hmch-upsell__head { display: flex; align-items: center; gap: 8px; padding: 14px 20px; color: #fff; font-size: 15px; background: linear-gradient(135deg, #1d2327 0%, #2271b1 100%); }
+.hmch-upsell__head .dashicons { font-size: 22px; width: 22px; height: 22px; }
+.hmch-upsell__body { padding: 16px 20px 20px; }
+.hmch-upsell__lead { font-size: 14px; margin-top: 0; }
+.hmch-upsell__perks { margin: 0 0 16px; }
+.hmch-upsell__perks li { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.hmch-upsell__perks .dashicons { color: #0aac23; }
+.hmch-upsell__price { display: flex; flex-direction: column; margin: 0 0 16px; }
+.hmch-upsell__amount { font-size: 28px; font-weight: 700; line-height: 1.2; color: #1d2327; }
+.hmch-upsell__note { color: #50575e; }
+.hmch-upsell__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0; }
+.hmch-upsell__soon { background: #fcf0e8; color: #8a4a12; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+
+/* Pro : courbe du score (SVG) et écarts nouveau / corrigé. */
+.hmch-chart { display: block; width: 100%; max-width: 640px; height: auto; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.hmch-chart__grid { stroke: #dcdcde; stroke-width: 1; }
+.hmch-chart__axis { fill: #50575e; font-size: 10px; }
+.hmch-chart__line { fill: none; stroke: #2271b1; stroke-width: 2; stroke-linejoin: round; }
+.hmch-chart__dot { fill: #2271b1; stroke: #fff; stroke-width: 2; }
+.hmch-delta { font-weight: 600; border-radius: 999px; padding: 0 8px; }
+.hmch-delta--new { background: #fcf0f1; color: #8a2424; }
+.hmch-delta--fixed { background: #edfaef; color: #00450c; }
